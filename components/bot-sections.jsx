@@ -168,36 +168,34 @@ const PRODUCTS = [
 
 
 const PRODUCT_ACCENTS = [
-{ bar: 'oklch(0.830 0.048 295)', bg: 'oklch(0.915 0.022 295 / 0.08)' }, // lavender
-{ bar: 'oklch(0.760 0.065 140)', bg: 'oklch(0.918 0.018 140 / 0.08)' }, // sage
-{ bar: 'oklch(0.820 0.042 78)', bg: 'oklch(0.952 0.014 78  / 0.14)' }, // sand
-{ bar: 'oklch(0.750 0.048 250)', bg: 'oklch(0.922 0.006 250 / 0.18)' } // fog
+{ bar: 'oklch(0.830 0.048 295)', bg: 'oklch(0.915 0.022 295 / 0.08)', solid: 'oklch(0.956 0.018 295)' }, // lavender
+{ bar: 'oklch(0.760 0.065 140)', bg: 'oklch(0.918 0.018 140 / 0.08)', solid: 'oklch(0.958 0.014 140)' }, // sage
+{ bar: 'oklch(0.820 0.042 78)',  bg: 'oklch(0.952 0.014 78  / 0.14)', solid: 'oklch(0.968 0.012 78)'  }, // sand
+{ bar: 'oklch(0.750 0.048 250)', bg: 'oklch(0.922 0.006 250 / 0.18)', solid: 'oklch(0.960 0.005 250)' }  // fog
 ];
 
-function ProductCard({ num, name, dur, price, forText, result, onCTA, delay, badge }) {
+function ProductCard({ num, name, dur, price, forText, result, onCTA, delay, badge, minHeight, cardRef }) {
   const [hov, setHov] = useState(false);
   const idx = parseInt(num) - 1;
   const accent = PRODUCT_ACCENTS[idx] || PRODUCT_ACCENTS[0];
   return (
     <SR delay={delay}>
       <div
+        ref={cardRef}
         onMouseEnter={() => setHov(true)}
         onMouseLeave={() => setHov(false)}
+        onClick={() => setHov(p => !p)}
         style={{
           border: `1px solid ${hov ? accent.bar + 'cc' : 'var(--c-border-s)'}`,
           borderRadius: 'var(--r-lg)',
           background: hov ? accent.bg : 'var(--c-ivory)',
           boxShadow: hov ? 'var(--sh-md)' : 'var(--sh-xs)',
-          transform: hov ? 'translateY(-4px)' : 'none',
-          transition: 'transform var(--t2) var(--ease-out), box-shadow var(--t2) var(--ease-out), background var(--t2) var(--ease-out), border-color var(--t2) var(--ease-out)',
+          transition: 'box-shadow var(--t2) var(--ease-out), background var(--t2) var(--ease-out), border-color var(--t2) var(--ease-out)',
           display: 'flex', flexDirection: 'column',
-          height: '100%', overflow: 'hidden',
-          position: 'relative'
+          overflow: 'hidden',
+          minHeight: minHeight || undefined,
         }}>
-
-        {/* Card body */}
-        <div style={{ padding: '24px 26px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-          {/* Num + Price row */}
+        <div style={{ padding: '24px 26px', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
             <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--c-faint)' }}>{num}</span>
             {badge && <span style={{
@@ -209,30 +207,29 @@ function ProductCard({ num, name, dur, price, forText, result, onCTA, delay, bad
             }}>{badge}</span>}
             <span style={{ fontSize: 17, fontWeight: 500, color: 'var(--c-ink)', letterSpacing: '-0.01em' }}>{price}</span>
           </div>
-
           <h3 style={{ fontSize: 17, fontWeight: 500, color: 'var(--c-ink)', marginBottom: 6, letterSpacing: '-0.01em' }}>{name}</h3>
           <p style={{ fontSize: 13, color: 'var(--c-faint)', marginBottom: 16, letterSpacing: '0.01em' }}>{dur}</p>
-          <p style={{ fontSize: 14, color: 'var(--c-subtle)', lineHeight: 1.65, flex: 1, marginBottom: 18 }}>{forText}</p>
+          <p style={{ fontSize: 14, color: 'var(--c-subtle)', lineHeight: 1.65, marginBottom: 16 }}>{forText}</p>
 
-          {/* Hover result reveal */}
+          {/* Accordion reveal — expands from 0 height, never affects sibling cards (grid uses align-items:start) */}
           <div style={{
             display: 'grid',
             gridTemplateRows: hov ? '1fr' : '0fr',
-            transition: REVEAL_HEIGHT_TRANSITION
+            transition: REVEAL_HEIGHT_TRANSITION,
           }}>
             <div style={{ overflow: 'hidden' }}>
               <p style={{
                 fontSize: 13, color: 'oklch(0.48 0.07 295)', lineHeight: 1.65,
-                fontStyle: 'italic', padding: '10px 14px',
-                background: 'oklch(0.915 0.022 295 / 0.08)',
-                borderRadius: 'var(--r-sm)', marginBottom: 14,
+                fontStyle: 'italic', marginBottom: 16, paddingTop: 2,
                 opacity: hov ? 1 : 0,
-                transition: revealOpacityTransition(hov)
-              }}>{result}</p>
+                transition: revealOpacityTransition(hov),
+              }}>«{result}»</p>
             </div>
           </div>
 
-          <button className="btn btn-primary btn-sm" onClick={() => onCTA({ title: name, subtitle: forText })} style={{ width: '100%' }}>
+          <button className="btn btn-primary btn-sm"
+            onClick={e => { e.stopPropagation(); onCTA({ title: name, subtitle: forText }); }}
+            style={{ width: '100%' }}>
             Обрати цей формат
           </button>
         </div>
@@ -247,6 +244,33 @@ function ProductsBlock({ onCTA }) {
   const [activeProductSlide, setActiveProductSlide] = useState(0);
   const [canProductsPrev, setCanProductsPrev] = useState(false);
   const [canProductsNext, setCanProductsNext] = useState(false);
+
+  // Height equalization — measure after fonts load so text wrapping is final
+  const gridCardRefs = React.useRef([]);
+  const [gridMinHeight, setGridMinHeight] = React.useState(0);
+  const [measureTick, setMeasureTick] = React.useState(0);
+
+  React.useEffect(() => {
+    document.fonts.ready.then(() => {
+      requestAnimationFrame(() => {
+        const els = gridCardRefs.current.filter(Boolean);
+        if (!els.length) return;
+        const heights = els.map(el => el.offsetHeight).filter(h => h > 0);
+        if (heights.length) setGridMinHeight(Math.max(...heights));
+      });
+    });
+  }, [measureTick]);
+
+  React.useEffect(() => {
+    let timer;
+    const onResize = () => {
+      clearTimeout(timer);
+      setGridMinHeight(0); // let cards collapse to natural height first
+      timer = setTimeout(() => setMeasureTick(t => t + 1), 200); // re-measure after reflow
+    };
+    window.addEventListener('resize', onResize);
+    return () => { window.removeEventListener('resize', onResize); clearTimeout(timer); };
+  }, []);
 
   const updateProductsState = (embla) => {
     if (!embla) {
@@ -377,14 +401,20 @@ function ProductsBlock({ onCTA }) {
           <div className={`products-carousel-fade right${canProductsNext ? ' visible' : ''}`} />
         </div>
 
-        {/* 4-column equal grid */}
+        {/* 4-column grid, align-items:start so expanded card never stretches siblings.
+            minHeight (measured via refs) keeps all cards equal in default state. */}
         <div className="products-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-          gap: 18
+          gap: 18,
+          alignItems: 'start',
         }}>
           {PRODUCTS.map((p, i) =>
-          <ProductCard key={i} {...p} onCTA={onCTA} delay={i * 70} />
+          <ProductCard
+            key={i} {...p} onCTA={onCTA} delay={i * 70}
+            minHeight={gridMinHeight || undefined}
+            cardRef={el => { gridCardRefs.current[i] = el; }}
+          />
           )}
         </div>
 
