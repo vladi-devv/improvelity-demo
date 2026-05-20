@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <style>
+    .mk  { stroke: #3d3830; fill: none; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #3d3830; }
+    @media (prefers-color-scheme: dark) {
+      .mk  { stroke: #faf9f5; }
+      .dot { fill: #faf9f5; }
+    }
+  </style>
+  <path class="mk" d="M12 3.4C7.4 7.2 5.7 11.8 7.3 15.8C8.3 18.4 10.4 20.1 12 20.7C13.6 20.1 15.7 18.4 16.7 15.8C18.3 11.8 16.6 7.2 12 3.4Z"/>
+  <path class="mk" d="M12 7.4C10.7 9.5 10.6 12.5 12 16.7C13.4 12.5 13.3 9.5 12 7.4Z"/>
+  <circle class="dot" cx="12" cy="12.1" r="1.15"/>
+</svg>
