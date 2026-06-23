@@ -164,7 +164,12 @@ const PRODUCTS = [
 { num: '04', name: 'Жити з опори',
   dur: '3 місяці · індивідуально', price: '18 000 грн',
   forText: 'Хочеш глибоких змін. Відчуваєш втрату контакту з собою.',
-  result: 'відновлення внутрішньої опори → новий рівень усвідомлення → «я знову живу своє життя»' }];
+  resultHead: 'Відновлення внутрішньої опори',
+  resultList: [
+    'Новий рівень усвідомлення себе',
+    'Глибока зміна мислення',
+    'Спокійні та точні рішення',
+    'Відчуття: «я знову живу своє життя»'] }];
 
 
 const PRODUCT_ACCENTS = [
@@ -174,7 +179,7 @@ const PRODUCT_ACCENTS = [
 { bar: 'oklch(0.750 0.048 250)', bg: 'oklch(0.922 0.006 250 / 0.18)', solid: 'oklch(0.960 0.005 250)' }  // fog
 ];
 
-function ProductCard({ num, name, dur, price, forText, result, onCTA, delay, badge, minHeight, cardRef }) {
+function ProductCard({ num, name, dur, price, forText, result, resultHead, resultList, onCTA, delay, badge, minHeight, cardRef }) {
   const [hov, setHov] = useState(false);
   const idx = parseInt(num) - 1;
   const accent = PRODUCT_ACCENTS[idx] || PRODUCT_ACCENTS[0];
@@ -195,7 +200,7 @@ function ProductCard({ num, name, dur, price, forText, result, onCTA, delay, bad
           overflow: 'hidden',
           minHeight: minHeight || undefined,
         }}>
-        <div style={{ padding: '24px 26px', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ padding: '24px 26px', display: 'flex', flexDirection: 'column', flex: 1 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
             <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--c-faint)' }}>{num}</span>
             {badge && <span style={{
@@ -218,18 +223,35 @@ function ProductCard({ num, name, dur, price, forText, result, onCTA, delay, bad
             transition: REVEAL_HEIGHT_TRANSITION,
           }}>
             <div style={{ overflow: 'hidden' }}>
-              <p style={{
-                fontSize: 13, color: 'oklch(0.48 0.07 295)', lineHeight: 1.65,
-                fontStyle: 'italic', marginBottom: 16, paddingTop: 2,
-                opacity: hov ? 1 : 0,
-                transition: revealOpacityTransition(hov),
-              }}>«{result}»</p>
+              {resultList ? (
+                <div style={{
+                  marginBottom: 16, paddingTop: 2,
+                  opacity: hov ? 1 : 0,
+                  transition: revealOpacityTransition(hov),
+                }}>
+                  {resultHead && <p style={{
+                    fontSize: 13, fontWeight: 600, color: 'oklch(0.48 0.07 295)',
+                    marginBottom: 8,
+                  }}>{resultHead}:</p>}
+                  <p style={{
+                    fontSize: 13, color: 'oklch(0.48 0.07 295)', lineHeight: 1.65,
+                    fontStyle: 'italic',
+                  }}>{resultList.join(' → ')}</p>
+                </div>
+              ) : (
+                <p style={{
+                  fontSize: 13, color: 'oklch(0.48 0.07 295)', lineHeight: 1.65,
+                  fontStyle: 'italic', marginBottom: 16, paddingTop: 2,
+                  opacity: hov ? 1 : 0,
+                  transition: revealOpacityTransition(hov),
+                }}>«{result}»</p>
+              )}
             </div>
           </div>
 
           <button className="btn btn-primary btn-sm"
             onClick={e => { e.stopPropagation(); onCTA({ title: name, subtitle: forText }); }}
-            style={{ width: '100%' }}>
+            style={{ width: '100%', marginTop: 'auto' }}>
             Обрати цей формат
           </button>
         </div>
@@ -538,7 +560,8 @@ function ProductsBlock({ onCTA }) {
             transition: color var(--t1), background var(--t1), border-color var(--t1), opacity var(--t1), transform var(--t1);
           }
 
-          .products-carousel-btn.prev svg {
+          .products-carousel-btn.prev i {
+            display: inline-block;
             transform: rotate(180deg);
           }
 
@@ -605,70 +628,67 @@ function ProductsBlock({ onCTA }) {
 }
 
 /* ── Block 9 — Partners ──────────────────────────────────── */
-const PARTNERS = [
-{ name: 'WPG', cat: 'Спільнота', desc: 'Women Professional Group — підтримка жіночого підприємництва та розвитку.' },
-{ name: 'EXPO 2024–2025', cat: 'Захід', desc: 'Участь у міжнародній бізнес-виставці як запрошений спікер та коуч.' },
-{ name: 'UWE Hub', cat: 'Платформа', desc: 'Ukrainian Women Entrepreneurs — хаб для жінок-підприємниць України.' },
-{ name: 'Women For The Future', cat: 'Ініціатива', desc: 'Громадська ініціатива з розвитку жіночого лідерства і самореалізації.' },
-{ name: 'Мрій і Досягай', cat: 'Спільнота', desc: 'Простір для жінок, які втілюють мрії в конкретні дії та рішення.' },
-{ name: 'Megatur', cat: 'Медіа', desc: 'Авторські статті про коучинг, внутрішній розвиток і психологічну опору.' },
-{ name: 'Краєзнавчий музей', cat: 'Міський захід', desc: 'Психологічні воркшопи та живі зустрічі у просторі міста.' },
-{ name: 'Стати партнером', cat: 'Запрошення', desc: 'Маєш ідею про спільний захід або колаборацію? Зв\'яжись зі мною.', isCTA: true }];
+/* Кожне середовище / організація — окрема картка. Категорія (5 шт.) — бейдж. */
+const PARTNER_ITEMS = [
+{ cat: 'Підприємництво та управління', name: 'Декопак', desc: 'Створення та розвиток компанії. Досвід управління, побудови команди, розвитку процесів і передачі справи наступному поколінню.' },
+{ cat: 'Освіта та професійне переосмислення', name: 'WPG Coaching Mastery Academy', desc: 'Глибоке переосмислення власного досвіду, внутрішніх обмежень і професійного прояву. Формування нового звучання себе в сучасних умовах.' },
+{ cat: 'Освіта та професійне переосмислення', name: 'Women For The Future', desc: 'Середовище розвитку, де народжується внутрішня опора, ясність рішень і здатність рухатися до цілей свідомо та впевнено.' },
+{ cat: 'Авторство, бренд і сучасний прояв', name: 'Expo 2024/2025', desc: 'Підприємництво як усвідомлений шлях. Розвиток особистого бренду, партнерств і професійної впізнаваності через живу присутність та авторство себе.' },
+{ cat: 'Авторство, бренд і сучасний прояв', name: 'Mega Tour', desc: 'У сучасному ритмі справжній відпочинок — це повернення до себе. Кожна подорож, зовнішня чи внутрішня, може ставати точкою глибшого контакту із собою.' },
+{ cat: 'Соціальні ініціативи та взаємодія', name: 'Ініціатива «Мрій та Досягай»', desc: 'Підтримка людей у відновленні віри в себе, пошуку нових можливостей і внутрішньої стійкості.' },
+{ cat: 'Соціальні ініціативи та взаємодія', name: 'ВО «Козацький оберіг»', desc: 'Гнучкість, оперативність і включеність у спільну справу в час, коли підтримка та взаємодія мають особливу цінність.' },
+{ cat: 'Культурні та суспільні проєкти', name: 'Броварський краєзнавчий музей', desc: '«Творимо історію зараз» — простір живої взаємодії, пам\'яті та спільних сенсів. Участь у створенні символічної стіни пам\'яті та книги як прояву об\'єднаної історії, що робить спільноту сильнішою.' }];
+
+const PARTNER_CTA = { name: 'Стати партнером', cat: 'Запрошення', desc: 'Маєш ідею про спільний захід або колаборацію? Зв\'яжись зі мною.' };
 
 
 
-function PartnerCard({ name, cat, desc, wide, delay }) {
-  const [hov, setHov] = useState(false);
+function PartnerCard({ name, cat, desc, delay, defaultOpen }) {
+  const [open, setOpen] = useState(!!defaultOpen);
   return (
     <SR delay={delay}>
       <div
-        onMouseEnter={() => setHov(true)}
-        onMouseLeave={() => setHov(false)}
-        onClick={() => setHov((p) => !p)}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onClick={() => setOpen((p) => !p)}
         style={{
-          padding: '22px 24px',
-          border: `1px solid ${hov ? 'oklch(0.915 0.022 295 / 0.45)' : 'var(--c-border-s)'}`,
+          padding: '20px 22px',
+          border: `1px solid ${open ? 'oklch(0.915 0.022 295 / 0.45)' : 'var(--c-border-s)'}`,
           borderRadius: 'var(--r-md)',
-          background: hov ? 'oklch(0.915 0.022 295 / 0.055)' : 'var(--c-ivory)',
-          boxShadow: hov ? 'var(--sh-sm)' : 'none',
-          transform: hov ? 'translateY(-2px)' : 'none',
+          background: open ? 'oklch(0.915 0.022 295 / 0.055)' : 'var(--c-ivory)',
+          boxShadow: open ? 'var(--sh-sm)' : 'none',
+          transform: open ? 'translateY(-2px)' : 'none',
           transition: 'transform var(--t2) var(--ease-out), box-shadow var(--t2) var(--ease-out), background var(--t2) var(--ease-out), border-color var(--t2) var(--ease-out)',
           cursor: 'pointer',
-          display: 'flex', flexDirection: 'column', gap: 10,
-          minHeight: 110,
+          display: 'flex', flexDirection: 'column', gap: 9,
           height: '100%'
         }}>
         <span style={{
-          fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          color: hov ? 'oklch(0.48 0.07 295)' : 'var(--c-faint)',
+          fontSize: 11, fontWeight: 600, letterSpacing: '0.07em',
+          textTransform: 'uppercase', lineHeight: 1.35,
+          color: open ? 'oklch(0.48 0.07 295)' : 'var(--c-faint)',
           transition: 'color var(--t2)'
         }}>{cat}</span>
 
         <p style={{
-          fontSize: wide ? 18 : 15, fontWeight: wide ? 500 : 500,
+          fontSize: 16, fontWeight: 500,
           color: 'var(--c-ink)', lineHeight: 1.3, letterSpacing: '-0.005em'
         }}>{name}</p>
 
-        {/* Wide card shows desc always; regular cards reveal on hover */}
-        {wide ?
-        <p style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--c-subtle)', marginTop: 4 }}>{desc}</p> :
-
+        {/* Опис розкривається при наведенні / тапі */}
         <div style={{
           display: 'grid',
-          gridTemplateRows: hov ? '1fr' : '0fr',
+          gridTemplateRows: open ? '1fr' : '0fr',
           transition: REVEAL_HEIGHT_TRANSITION
         }}>
-            <div style={{ overflow: 'hidden' }}>
-              <p style={{
-              fontSize: 14, lineHeight: 1.65, color: 'var(--c-subtle)',
-              paddingTop: 2,
-              opacity: hov ? 1 : 0,
-              transition: revealOpacityTransition(hov)
+          <div style={{ overflow: 'hidden' }}>
+            <p style={{
+              fontSize: 13.5, lineHeight: 1.6, color: 'var(--c-subtle)', paddingTop: 4,
+              opacity: open ? 1 : 0,
+              transition: revealOpacityTransition(open)
             }}>{desc}</p>
-            </div>
           </div>
-        }
+        </div>
       </div>
     </SR>);
 
@@ -714,9 +734,10 @@ function PartnersBlock({ onCTA }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const regularPartners = PARTNERS.filter((p) => !p.isCTA);
-  const ctaPartner = PARTNERS.find((p) => p.isCTA);
+  const regularPartners = PARTNER_ITEMS;
+  const ctaPartner = PARTNER_CTA;
 
+  /* Кожен слайд — колонка з 2 карток (2 ряди). 8 карток → 4 слайди. */
   const carouselSlides = [];
   for (let i = 0; i < regularPartners.length; i += 2) {
     carouselSlides.push(regularPartners.slice(i, i + 2));
@@ -746,38 +767,27 @@ function PartnersBlock({ onCTA }) {
   React.useEffect(() => {
     const node = carouselRef.current;
     const emblaFactory = window.emblaCarousel || window.EmblaCarousel;
-    const media = window.matchMedia('(max-width: 767px)');
     let embla = null;
 
-    const setup = () => {
-      if (embla) {
-        embla.destroy();
-        embla = null;
-        emblaRef.current = null;
-      }
-
-      if (node && media.matches && emblaFactory) {
-        embla = emblaFactory(node, {
-          axis: 'x',
-          align: 'start',
-          dragFree: true,
-          duration: 35,
-          containScroll: 'trimSnaps'
-        });
-        emblaRef.current = embla;
-        embla.on('select', () => updateCarouselState(embla));
-        embla.on('reInit', () => updateCarouselState(embla));
-        updateCarouselState(embla);
-      } else {
-        updateCarouselState(null);
-      }
-    };
-
-    setup();
-    media.addEventListener('change', setup);
+    /* Карусель активна на всіх ширинах. Налаштування однакові,
+       кількість видимих слайдів задається CSS (flex-basis). */
+    if (node && emblaFactory) {
+      embla = emblaFactory(node, {
+        axis: 'x',
+        align: 'start',
+        dragFree: true,
+        duration: 35,
+        containScroll: 'trimSnaps'
+      });
+      emblaRef.current = embla;
+      embla.on('select', () => updateCarouselState(embla));
+      embla.on('reInit', () => updateCarouselState(embla));
+      updateCarouselState(embla);
+    } else {
+      updateCarouselState(null);
+    }
 
     return () => {
-      media.removeEventListener('change', setup);
       if (embla) {
         embla.destroy();
         emblaRef.current = null;
@@ -788,15 +798,15 @@ function PartnersBlock({ onCTA }) {
   return (
     <section id="partners" style={{ paddingBlock: 'clamp(60px, 7vw, 96px)', background: 'var(--c-sand)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', paddingInline: 'clamp(20px, 3vw, 48px)' }}>
-        <SR><SectionLabel>Партнерство та співпраця</SectionLabel></SR>
+        <SR><SectionLabel>Професійний шлях</SectionLabel></SR>
 
         <SR delay={70}>
           <h2 style={{
             fontSize: 'clamp(22px, 2.5vw, 34px)', fontWeight: 400,
             lineHeight: 1.25, letterSpacing: '-0.015em',
-            margin: '20px 0 12px', maxWidth: 480
+            margin: '20px 0 12px', maxWidth: 560
           }}>
-            Спільноти та заходи,<br />де я присутня
+            Професійні спільноти та <em>середовища розвитку</em>
           </h2>
         </SR>
 
@@ -805,24 +815,9 @@ function PartnersBlock({ onCTA }) {
             color: 'var(--c-faint)', fontSize: 13,
             marginBottom: 40, letterSpacing: '0.01em'
           }}>
-            Наведи або тапни на картку, щоб дізнатися <span style={{ whiteSpace: 'nowrap' }}>більше →</span>
+            Гортай картки та наведи або тапни, щоб дізнатися <span style={{ whiteSpace: 'nowrap' }}>більше →</span>
           </p>
         </SR>
-
-        {/* Desktop: 4-col grid, first card spans 2 */}
-        <div className="grid-partners" style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: 12
-        }}>
-          {regularPartners.map((p, i) => (
-            <div key={p.name}
-              className={i === 0 ? 'partner-featured' : undefined}
-              style={{ gridColumn: i === 0 ? 'span 2' : undefined }}>
-              <PartnerCard {...p} wide={i === 0} delay={i * 50} />
-            </div>
-          ))}
-        </div>
 
         <div className="partners-carousel-tools" aria-hidden="false">
           <div className="partners-carousel-hint">
@@ -859,15 +854,15 @@ function PartnersBlock({ onCTA }) {
           </div>
         </div>
 
-        {/* Mobile: free horizontal carousel, 2 stacked cards per slide */}
+        {/* Карусель: 2 картки на слайд (2 ряди), активна на всіх ширинах */}
         <div className="partners-carousel-wrap" ref={carouselRef}>
           <div className="partners-carousel-track">
             {carouselSlides.map((slide, si) => (
               <div
                 key={si}
                 className={`partners-carousel-slide${slide.length === 1 ? ' single-card' : ''}`}>
-                {slide.map((p) => (
-                  <PartnerCard key={p.name} {...p} wide={false} delay={0} />
+                {slide.map((p, ci) => (
+                  <PartnerCard key={p.name} {...p} delay={0} defaultOpen={si === 0 && ci === 0} />
                 ))}
               </div>
             ))}
@@ -885,174 +880,171 @@ function PartnersBlock({ onCTA }) {
       </div>
 
       <style>{`
-        .partners-carousel-wrap { display: none; }
-        .partners-carousel-tools { display: none; }
+        .partners-carousel-tools {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          margin: -20px 0 18px;
+        }
 
+        /* Десктоп: усі елементи притиснуті праворуч */
+        @media (min-width: 768px) {
+          .partners-carousel-tools { justify-content: flex-end; }
+          .partners-carousel-tools .partners-carousel-dots { flex: 0 0 auto; }
+        }
+
+        .partners-carousel-hint {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          min-width: 0;
+          color: var(--c-faint);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.045em;
+          text-transform: uppercase;
+          white-space: nowrap;
+        }
+
+        .partners-carousel-hint-line {
+          position: relative;
+          display: block;
+          width: 42px;
+          height: 1px;
+          background: linear-gradient(to right, transparent, oklch(0.70 0.005 60 / 0.8));
+          overflow: hidden;
+        }
+
+        .partners-carousel-hint-line::after {
+          content: "";
+          position: absolute;
+          top: -1px;
+          left: 0;
+          width: 14px;
+          height: 3px;
+          border-radius: 999px;
+          background: oklch(0.70 0.005 60 / 0.75);
+          animation: partners-hint-slide 1.8s var(--ease-out) infinite;
+        }
+
+        @keyframes partners-hint-slide {
+          0% { transform: translateX(-16px); opacity: 0; }
+          24% { opacity: 1; }
+          72% { opacity: 1; }
+          100% { transform: translateX(44px); opacity: 0; }
+        }
+
+        .partners-carousel-dots {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          flex: 1;
+        }
+
+        .partners-carousel-dot {
+          width: 5px;
+          height: 5px;
+          border-radius: 999px;
+          background: oklch(0.70 0.005 60 / 0.32);
+          transition: width var(--t2) var(--ease-out), background var(--t2) var(--ease-out);
+        }
+
+        .partners-carousel-dot.active {
+          width: 18px;
+          background: var(--c-fog);
+        }
+
+        .partners-carousel-actions {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+        }
+
+        .partners-carousel-btn {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: 1px solid var(--c-border);
+          background: oklch(0.982 0.008 80 / 0.82);
+          color: var(--c-subtle);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: var(--sh-xs);
+          cursor: pointer;
+          transition: color var(--t1), background var(--t1), border-color var(--t1), opacity var(--t1), transform var(--t1);
+        }
+
+        .partners-carousel-btn:hover:not(:disabled) {
+          color: var(--c-ink);
+          border-color: oklch(0.915 0.022 295 / 0.55);
+          background: var(--c-ivory);
+        }
+
+        .partners-carousel-btn.prev i { display: inline-block; transform: rotate(180deg); }
+        .partners-carousel-btn:active:not(:disabled) { transform: scale(0.94); }
+        .partners-carousel-btn:disabled { opacity: 0.36; cursor: default; }
+
+        .partners-carousel-wrap {
+          display: block;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .partners-carousel-track {
+          display: flex;
+          gap: 12px;
+          overflow: visible;
+          touch-action: pan-y pinch-zoom;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+        .partners-carousel-track::-webkit-scrollbar { display: none; }
+
+        /* Десктоп: ~2.5 слайда у вікні → 5 карток у 2 ряди.
+           Авто-рядки: при розкритті картка росте, висота wrap підлаштовується. */
+        .partners-carousel-slide {
+          flex: 0 0 38%;
+          min-width: 0;
+          display: grid;
+          grid-template-columns: 1fr;
+          grid-template-rows: repeat(2, minmax(116px, max-content));
+          align-content: start;
+          gap: 12px;
+        }
+
+        .partners-carousel-slide > .reveal { height: 100%; min-width: 0; }
+        .partners-carousel-slide.single-card > .reveal { grid-row: 1 / -1; }
+
+        .partners-carousel-fade {
+          position: absolute;
+          top: 0; bottom: 0;
+          width: 40px;
+          z-index: 2;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity var(--t2) var(--ease-out);
+        }
+        .partners-carousel-fade.visible { opacity: 1; }
+        .partners-carousel-fade.left  { left: 0;  background: linear-gradient(to right, var(--c-sand), transparent); }
+        .partners-carousel-fade.right { right: 0; background: linear-gradient(to right, transparent, var(--c-sand)); }
+
+        @media (max-width: 1024px) {
+          .partners-carousel-slide { flex: 0 0 52%; }
+        }
+
+        /* Мобільні — як було: 1 слайд у вікні, 2 картки стосом */
         @media (max-width: 767px) {
-          .grid-partners { display: none !important; }
-
-          .partners-carousel-tools {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin: -20px 0 14px;
-          }
-
-          .partners-carousel-hint {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            min-width: 0;
-            color: var(--c-faint);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.045em;
-            text-transform: uppercase;
-            white-space: nowrap;
-          }
-
-          .partners-carousel-hint-line {
-            position: relative;
-            display: block;
-            width: 42px;
-            height: 1px;
-            background: linear-gradient(to right, transparent, oklch(0.70 0.005 60 / 0.8));
-            overflow: hidden;
-          }
-
-          .partners-carousel-hint-line::after {
-            content: "";
-            position: absolute;
-            top: -1px;
-            left: 0;
-            width: 14px;
-            height: 3px;
-            border-radius: 999px;
-            background: oklch(0.70 0.005 60 / 0.75);
-            animation: partners-hint-slide 1.8s var(--ease-out) infinite;
-          }
-
-          @keyframes partners-hint-slide {
-            0% { transform: translateX(-16px); opacity: 0; }
-            24% { opacity: 1; }
-            72% { opacity: 1; }
-            100% { transform: translateX(44px); opacity: 0; }
-          }
-
-          .partners-carousel-dots {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            flex: 1;
-          }
-
-          .partners-carousel-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 999px;
-            background: oklch(0.70 0.005 60 / 0.32);
-            transition: width var(--t2) var(--ease-out), background var(--t2) var(--ease-out);
-          }
-
-          .partners-carousel-dot.active {
-            width: 18px;
-            background: var(--c-fog);
-          }
-
-          .partners-carousel-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-          }
-
-          .partners-carousel-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid var(--c-border);
-            background: oklch(0.982 0.008 80 / 0.82);
-            color: var(--c-subtle);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--sh-xs);
-            cursor: pointer;
-            transition: color var(--t1), background var(--t1), border-color var(--t1), opacity var(--t1), transform var(--t1);
-          }
-
-          .partners-carousel-btn.prev svg {
-            transform: rotate(180deg);
-          }
-
-          .partners-carousel-btn:active:not(:disabled) {
-            transform: scale(0.94);
-          }
-
-          .partners-carousel-btn:disabled {
-            opacity: 0.36;
-            cursor: default;
-          }
-
-          .partners-carousel-wrap {
-            display: block;
-            position: relative;
-            overflow: hidden;
-          }
-
-          .partners-carousel-track {
-            display: flex;
-            gap: 12px;
-            overflow: visible;
-            touch-action: pan-y pinch-zoom;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-          }
-          .partners-carousel-track::-webkit-scrollbar { display: none; }
-
+          .partners-carousel-tools { gap: 12px; margin: -20px 0 14px; }
+          .partners-carousel-btn { width: 34px; height: 34px; }
+          .partners-carousel-fade { width: 26px; }
           .partners-carousel-slide {
             flex: 0 0 86%;
-            min-width: 0;
-            min-height: 286px;
-            display: grid;
-            grid-template-columns: 1fr;
-            grid-template-rows: repeat(2, minmax(132px, 1fr));
-            gap: 12px;
-          }
-
-          .partners-carousel-slide > .reveal {
-            height: 100%;
-            min-width: 0;
-          }
-
-          .partners-carousel-slide.single-card > .reveal {
-            grid-row: 1 / -1;
-          }
-
-          .partners-carousel-fade {
-            position: absolute;
-            top: 0; bottom: 0;
-            width: 26px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity var(--t2) var(--ease-out);
-          }
-
-          .partners-carousel-fade.visible {
-            opacity: 1;
-          }
-
-          .partners-carousel-fade.left {
-            left: 0;
-            background: linear-gradient(to right, var(--c-sand), transparent);
-          }
-
-          .partners-carousel-fade.right {
-            right: 0;
-            background: linear-gradient(to right, transparent, var(--c-sand));
+            grid-template-rows: repeat(2, minmax(128px, max-content));
           }
         }
       `}</style>
@@ -1280,9 +1272,9 @@ function Footer({ onCTA, onPrivacy }) {
           }}>
           {/* Brand */}
           <div>
-            <div className="footer-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 14, cursor: 'pointer' }}>
-              <LogoMark size={22} />
-              <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Improvelity</span>
+            <div className="footer-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 14, cursor: 'pointer' }}>
+              <LogoMark size={26} />
+              <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Improvelity</span>
             </div>
             <p className="footer-brand-desc" style={{ fontSize: 14, color: 'var(--c-subtle)', lineHeight: 1.65, maxWidth: 190 }}>
               Простір для повернення до себе. Коучинг з Тетяною Гороховською.

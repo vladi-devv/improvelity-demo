@@ -5,11 +5,23 @@ const revealOpacityTransition = (open) => `opacity 280ms cubic-bezier(0.25, 0.46
 /* ── Block 3 — Intro / Questions ────────────────────────── */
 const QUESTIONS = [
 { q: 'Зупинись на хвилину. Що зараз важливо?',
-  a: 'Спокійно усвідомлюю, що зараз можу обрати.' },
+  a: 'Зараз важливо почути себе, а не лише реагувати на обставини.' },
 { q: 'Навіщо це тобі особисто?',
-  a: 'Тут не потрібно ставати кращим.' },
+  a: 'Щоб примножувати ціннісне для себе й краще розуміти, чого хочу насправді.' },
 { q: 'На що в собі можеш опертися сьогодні?',
-  a: 'Достатньо бути собою, побачити себе цілісно і рухатися далі з ясністю та опорою.' }];
+  a: 'Я можу довіряти собі — бути собою, бачити себе цілісно й рухатися далі з ясністю.' }];
+
+/* ── Bio "about me" content ──────────────────────────────── */
+const ABOUT_PARAGRAPHS = [
+'Сертифікований коуч, який створює простір довіри, ясності та внутрішньої опори.',
+'Я не змінюю людей — допомагаю повернути довіру до себе, побачити власну цілісність, унікальність і внутрішню систему життя.',
+'Працюю з людьми, які відчувають: життя може бути глибшим, стабільнішим і більш живим, але поки не розуміють, як вибудувати це одночасно в усіх важливих сферах життя.'];
+
+const ABOUT_TOGETHER = [
+'відновлюємо внутрішню опору',
+'прояснюємо важливі вибори',
+'формуємо новий рівень мислення, рішень і дій',
+'вчимося рухатися впевнено в нових умовах життя'];
 
 /* Horizontal numbered row — question left, answer below */
 function QuestionRow({ q, a, num }) {
@@ -80,15 +92,97 @@ function IntroBlock() {
       <div style={{ maxWidth: 1280, margin: '0 auto', paddingInline: 'clamp(20px, 3vw, 48px)' }}>
         <SR><SectionLabel>Знайомство</SectionLabel></SR>
 
-        {/* Header — full width */}
+        {/* About — photo + bio */}
+        <div className="intro-about" style={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 0.82fr) minmax(0, 1.18fr)',
+          gap: 'clamp(28px, 4vw, 60px)',
+          alignItems: 'center',
+          margin: '28px 0 clamp(56px, 7vw, 96px)',
+        }}>
+          {/* Photo */}
+          <SR type="reveal-fade">
+            <div style={{ position: 'relative' }}>
+              <img
+                src="uploads/photo.jpg"
+                alt="Тетяна Гороховська"
+                loading="lazy"
+                style={{
+                  display: 'block', width: '100%', height: 'auto',
+                  borderRadius: 'var(--r-lg)',
+                  border: '1px solid var(--c-border-s)',
+                  boxShadow: 'var(--sh-lg)',
+                }} />
+            </div>
+          </SR>
+
+          {/* Bio */}
+          <SR delay={100}>
+            <p style={{
+              fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
+              textTransform: 'uppercase', color: 'var(--c-faint)', marginBottom: 12,
+            }}>
+              Тетяна Гороховська
+            </p>
+            <h2 style={{
+              fontSize: 'clamp(26px, 3.2vw, 42px)',
+              fontWeight: 400, lineHeight: 1.16,
+              letterSpacing: '-0.018em', marginBottom: 20,
+            }}>
+              Архітектор <em>авторства життя</em>
+            </h2>
+
+            {ABOUT_PARAGRAPHS.map((p, i) => (
+              <p key={i} style={{
+                color: 'var(--c-subtle)', lineHeight: 1.75, fontSize: 16,
+                maxWidth: 560, marginBottom: 14,
+              }}>{p}</p>
+            ))}
+
+            <p style={{
+              color: 'var(--c-ink)', fontSize: 15, fontWeight: 500,
+              margin: '22px 0 14px',
+            }}>Разом ми:</p>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
+              {ABOUT_TOGETHER.map((item, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 11 }}>
+                  <span style={{ color: 'oklch(0.62 0.065 295)', flexShrink: 0, marginTop: 1 }}>
+                    <IcoSparkle size={15} />
+                  </span>
+                  <span style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--c-subtle)' }}>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p style={{
+              fontSize: 'clamp(15px, 1.5vw, 18px)', fontWeight: 300, fontStyle: 'italic',
+              lineHeight: 1.6, color: 'var(--c-ink)', letterSpacing: '-0.01em',
+              paddingTop: 18, borderTop: '1px solid var(--c-border-s)',
+            }}>
+              Від сумнівів — до руху, опори й авторства власного життя.
+            </p>
+          </SR>
+        </div>
+
+        {/* Questions — intro copy + rows side by side on desktop */}
+        <div className="intro-questions-row" style={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 0.85fr) minmax(0, 1.15fr)',
+          gap: 'clamp(28px, 4vw, 60px)',
+          alignItems: 'start',
+        }}>
+        {/* Left — intro copy */}
+        <div>
         <SR delay={80}>
           <h2 style={{
             fontSize: 'clamp(28px, 3.5vw, 46px)',
             fontWeight: 400, lineHeight: 1.18,
             letterSpacing: '-0.018em',
-            margin: '22px 0 18px', maxWidth: 580,
+            margin: '0 0 18px', maxWidth: 580, textWrap: 'balance',
           }}>
-            Зупинись. Відчуй себе.<br />Знайди свій шлях.
+            <span style={{ whiteSpace: 'nowrap' }}>Зупинись.</span>{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>Відчуй себе.</span>{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>Знайди свій шлях.</span>
           </h2>
         </SR>
         <SR delay={110}>
@@ -98,53 +192,20 @@ function IntroBlock() {
           </p>
         </SR>
         <SR delay={130}>
-          <p style={{ color: 'var(--c-faint)', fontSize: 13, marginBottom: 36, letterSpacing: '0.02em' }}>
+          <p style={{ color: 'var(--c-faint)', fontSize: 13, letterSpacing: '0.02em' }}>
             Наведи або тапни на рядок, щоб відчути <span style={{ whiteSpace: 'nowrap' }}>відповідь →</span>
           </p>
         </SR>
+        </div>
 
-        {/* Questions left + quote bottom-right */}
-        <div className="intro-split" style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 'clamp(28px, 4vw, 52px)',
-          alignItems: 'stretch',
-        }}>
-          {/* Left — question rows */}
-          <div style={{ borderTop: '1px solid var(--c-border-s)' }}>
-            {QUESTIONS.map((item, i) => (
-              <SR key={i} delay={i * 80}>
-                <QuestionRow {...item} num={`0${i + 1}`} />
-              </SR>
-            ))}
-          </div>
-
-          {/* Right — quote fills full height, card at bottom */}
-          <SR type="reveal-fade" delay={240} style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-            <div style={{
-              background: 'var(--c-sand)',
-              border: '1px solid var(--c-border-s)',
-              borderRadius: 'var(--r-lg)',
-              padding: 'clamp(22px, 2.5vw, 32px)',
-            }}>
-              <IcoStar size={14} style={{ color: 'var(--c-faint)', display: 'block', marginBottom: 16 }} />
-              <blockquote style={{
-                fontSize: 'clamp(15px, 1.4vw, 18px)',
-                fontWeight: 300, fontStyle: 'italic',
-                lineHeight: 1.72, color: 'var(--c-ink)',
-                marginBottom: 16, letterSpacing: '-0.01em',
-              }}>
-                «Тут не потрібно ставати кращим. Достатньо бути собою,
-                побачити себе цілісно і рухатися далі з ясністю та опорою.»
-              </blockquote>
-              <p style={{
-                fontSize: 11, color: 'var(--c-faint)', fontWeight: 500,
-                letterSpacing: '0.05em', textTransform: 'uppercase',
-              }}>
-                — Тетяна Гороховська
-              </p>
-            </div>
-          </SR>
+        {/* Right — questions list */}
+        <div style={{ borderTop: '1px solid var(--c-border-s)', maxWidth: 760 }}>
+          {QUESTIONS.map((item, i) => (
+            <SR key={i} delay={i * 80}>
+              <QuestionRow {...item} num={`0${i + 1}`} />
+            </SR>
+          ))}
+        </div>
         </div>
       </div>
     </section>);
@@ -153,11 +214,11 @@ function IntroBlock() {
 
 /* ── Block 4 — 7 Results ─────────────────────────────────── */
 const RESULTS = [
-{ ico: <IcoSparkle size={22} />, title: 'Ясність у складних ситуаціях', reveal: 'Навіть хвилина усвідомлення показує, що робити далі' },
-{ ico: <IcoAnchor size={22} />, title: 'Відновлена внутрішня опора', reveal: 'Рішення приймаються спокійно, без паніки' },
+{ ico: <IcoSparkle size={22} />, title: 'Ясність у складних ситуаціях', reveal: 'Я починаю бачити внутрішню логіку себе й ясніше обирати подальші кроки.' },
+{ ico: <IcoAnchor size={22} />, title: 'Відновлена внутрішня опора', reveal: 'Я можу приймати рішення усвідомлено з внутрішньої стабільності.' },
 { ico: <IcoZap size={22} />, title: 'Енергія та натхнення', reveal: 'Легкість і бажання діяти' },
 { ico: <IcoEye size={22} />, title: 'Нові можливості', reveal: 'Там, де раніше був «стоп», відкриваються шляхи' },
-{ ico: <IcoCheckCircle size={22} />, title: 'Рішення без сумнівів', reveal: 'Вибір із власної сили, а не страху' },
+{ ico: <IcoCheckCircle size={22} />, title: 'Рішення без сумнівів', reveal: 'Рішення, у яких є я, а не лише мої переживання.' },
 { ico: <IcoLeaf size={22} />, title: 'Спокій і гармонія', reveal: 'Менше шуму, більше присутності' },
 { ico: <IcoHeart size={22} />, title: 'Відчуття свого життя', reveal: 'Ясність і впевненість у власному виборі' }];
 
@@ -737,7 +798,8 @@ function BeforeAfterBlock() {
             transition: color var(--t1), background var(--t1), border-color var(--t1), opacity var(--t1), transform var(--t1);
           }
 
-          .before-after-carousel-btn.prev svg {
+          .before-after-carousel-btn.prev i {
+            display: inline-block;
             transform: rotate(180deg);
           }
 

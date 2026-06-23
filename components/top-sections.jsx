@@ -95,9 +95,9 @@ function Header({ onCTA }) {
         }}>
 
           {/* Logo */}
-          <div onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ display: 'flex', alignItems: 'center', gap: 7, flexShrink: 0, cursor: 'pointer' }}>
-            <LogoMark size={17} />
-            <span style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+          <div onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, cursor: 'pointer' }}>
+            <LogoMark size={24} />
+            <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1 }}>
               Improvelity
             </span>
           </div>
@@ -211,9 +211,9 @@ function Header({ onCTA }) {
                 boxShadow: '0 1px 0 oklch(0.92 0.008 78 / 0.28)',
                 flexShrink: 0,
               }}>
-                <div className="drawer-brand" onClick={() => closeDrawer(() => window.scrollTo({ top: 0, behavior: 'smooth' }))} style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer' }}>
-                  <LogoMark size={22} />
-                  <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <div className="drawer-brand" onClick={() => closeDrawer(() => window.scrollTo({ top: 0, behavior: 'smooth' }))} style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
+                  <LogoMark size={26} />
+                  <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                     Improvelity
                   </span>
                 </div>
@@ -401,7 +401,7 @@ function Hero({ onCTA }) {
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       textAlign: 'center',
-      padding: 'clamp(120px, 14vw, 170px) clamp(20px, 6vw, 80px) clamp(80px, 8vw, 120px)',
+      padding: 'clamp(84px, 8vw, 108px) clamp(20px, 6vw, 80px) clamp(64px, 6vw, 88px)',
       position: 'relative', overflow: 'hidden'
     }}>
       <video
@@ -492,16 +492,51 @@ function Hero({ onCTA }) {
       </svg>
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: 760, margin: '0 auto' }}>
-        {/* Pill badge */}
-        <div style={{ marginBottom: 28, display: 'flex', justifyContent: 'center' }}>
-          <SectionLabel>Простір емоційного коучингу</SectionLabel>
-        </div>
+        {/* Brand logo — wordmark + tagline */}
+        <img
+          className="hero-logo"
+          src="uploads/logo-improvelity.png"
+          alt="Improvelity — коучинг із Тетяною Гороховською"
+          width={300}
+          height={190}
+          decoding="async"
+          style={{
+            display: 'block',
+            width: 'clamp(188px, 26vw, 300px)',
+            height: 'auto',
+            margin: '0 auto clamp(22px, 3vw, 34px)',
+          }}
+        />
+
+        {/* Eyebrow — positioning statement (caps via CSS) */}
+        <p style={{
+          marginBottom: 'clamp(20px, 2.6vw, 28px)',
+          fontSize: 'clamp(10.5px, 1.1vw, 12px)',
+          fontWeight: 500, lineHeight: 1.65,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: 'var(--c-subtle)',
+          maxWidth: 420, marginInline: 'auto',
+        }}>
+          Простір якісного руху з ясністю, опорою зсередини та вибором
+        </p>
+
+        {/* EN supertitle — brand tagline from banner */}
+        <p style={{
+          fontSize: 'clamp(14px, 1.8vw, 19px)',
+          fontWeight: 300, fontStyle: 'italic',
+          letterSpacing: '0.005em', lineHeight: 1.3,
+          color: 'var(--c-ink)',
+          marginBottom: 'clamp(12px, 1.6vw, 18px)',
+        }}>
+          Identity &amp; Inner System Development
+        </p>
 
         {/* Headline */}
         <h1 style={{
           fontSize: 'clamp(44px, 6.5vw, 80px)',
           fontWeight: 300, lineHeight: 1.06,
           letterSpacing: '-0.028em',
+          textWrap: 'balance',
           marginBottom: 'clamp(20px, 3vw, 32px)',
           color: 'var(--c-ink)'
         }}>
@@ -513,11 +548,11 @@ function Hero({ onCTA }) {
           fontSize: 'clamp(15px, 1.6vw, 18px)',
           fontWeight: 400, lineHeight: 1.75,
           color: 'var(--c-subtle)',
-          maxWidth: 490, margin: '0 auto',
+          maxWidth: 520, margin: '0 auto',
           marginBottom: 'clamp(32px, 4vw, 48px)'
         }}>
-          Глибинна психологічна підтримка та емоційний коучинг для тих,
-          хто прагне справжньої присутності в епоху високих швидкостей.
+          Відновлення внутрішньої точки рішень у новій реальності —
+          в усіх важливих аспектах життя.
         </p>
 
         {/* CTA */}
@@ -529,9 +564,19 @@ function Hero({ onCTA }) {
       </div>
 
       <style>{`
+        /* Телефони: повноекранний hero */
         .hero-section {
-          min-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
-          min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+          min-height: 100svh !important;
+          min-height: 100dvh !important;
+        }
+
+        /* Планшети й більше: обмежуємо висоту, щоб контент не плавав
+           у великій порожнечі на високих екранах (напр. 768×1024). */
+        @media (min-width: 768px) {
+          .hero-section {
+            min-height: min(100svh, 780px) !important;
+            min-height: min(100dvh, 780px) !important;
+          }
         }
 
         .hero-bg-video {
