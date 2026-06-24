@@ -598,6 +598,12 @@ function ProductsBlock({ onCTA }) {
             min-width: 0;
           }
 
+          /* Картка заповнює розтягнутий слайд → однакова висота в згорнутому
+             стані, але може рости при розкритті (min-height, не height) */
+          .products-carousel-slide > .reveal > div {
+            min-height: 100%;
+          }
+
           .products-carousel-fade {
             position: absolute;
             top: 0;
