@@ -103,13 +103,22 @@ function IntroBlock() {
           {/* Photo */}
           <SR type="reveal-fade">
             <div style={{ position: 'relative' }}>
+              {/* М'яке брендове свічення-підкладка — заземлює вирізаний портрет */}
+              <div aria-hidden="true" style={{
+                position: 'absolute', inset: '-10% -8% -2%', zIndex: 0,
+                background: 'radial-gradient(ellipse 68% 70% at 50% 44%, oklch(0.915 0.022 295 / 0.24), oklch(0.918 0.018 140 / 0.12) 50%, transparent 72%)',
+                filter: 'blur(10px)', pointerEvents: 'none',
+              }} />
               <img
                 src="uploads/IMG_2306.png"
                 alt="Тетяна Гороховська"
                 loading="lazy"
                 style={{
+                  position: 'relative', zIndex: 1,
                   display: 'block', width: '100%', height: 'auto',
-                  borderRadius: 'var(--r-lg)',
+                  filter: 'brightness(1.05) contrast(0.97) saturate(1.04) sepia(0.08)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, #000 88%, transparent 100%)',
+                  maskImage: 'linear-gradient(to bottom, #000 88%, transparent 100%)',
                 }} />
             </div>
           </SR>
