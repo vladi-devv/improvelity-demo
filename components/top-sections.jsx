@@ -492,22 +492,6 @@ function Hero({ onCTA }) {
       </svg>
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: 760, margin: '0 auto' }}>
-        {/* Brand logo — wordmark + tagline */}
-        <img
-          className="hero-logo"
-          src="uploads/logo-improvelity.png"
-          alt="Improvelity — коучинг із Тетяною Гороховською"
-          width={300}
-          height={190}
-          decoding="async"
-          style={{
-            display: 'block',
-            width: 'clamp(188px, 26vw, 300px)',
-            height: 'auto',
-            margin: '0 auto clamp(22px, 3vw, 34px)',
-          }}
-        />
-
         {/* Eyebrow — positioning statement (caps via CSS) */}
         <p style={{
           marginBottom: 'clamp(20px, 2.6vw, 28px)',
@@ -564,19 +548,12 @@ function Hero({ onCTA }) {
       </div>
 
       <style>{`
-        /* Телефони: повноекранний hero */
+        /* Низ hero збігається з нижнім краєм екрана з урахуванням
+           панелей браузера: dvh динамічно враховує показ/приховування
+           адресного рядка тощо (svh — запасний варіант). */
         .hero-section {
           min-height: 100svh !important;
           min-height: 100dvh !important;
-        }
-
-        /* Планшети й більше: обмежуємо висоту, щоб контент не плавав
-           у великій порожнечі на високих екранах (напр. 768×1024). */
-        @media (min-width: 768px) {
-          .hero-section {
-            min-height: min(100svh, 780px) !important;
-            min-height: min(100dvh, 780px) !important;
-          }
         }
 
         .hero-bg-video {

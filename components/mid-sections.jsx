@@ -95,7 +95,7 @@ function IntroBlock() {
         {/* About — photo + bio */}
         <div className="intro-about" style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 0.82fr) minmax(0, 1.18fr)',
+          gridTemplateColumns: 'minmax(0, 0.72fr) minmax(0, 1.28fr)',
           gap: 'clamp(28px, 4vw, 60px)',
           alignItems: 'center',
           margin: '28px 0 clamp(56px, 7vw, 96px)',
@@ -104,31 +104,24 @@ function IntroBlock() {
           <SR type="reveal-fade">
             <div style={{ position: 'relative' }}>
               <img
-                src="uploads/photo.jpg"
+                src="uploads/IMG_2306.png"
                 alt="Тетяна Гороховська"
                 loading="lazy"
                 style={{
                   display: 'block', width: '100%', height: 'auto',
                   borderRadius: 'var(--r-lg)',
-                  border: '1px solid var(--c-border-s)',
-                  boxShadow: 'var(--sh-lg)',
                 }} />
             </div>
           </SR>
 
           {/* Bio */}
           <SR delay={100}>
-            <p style={{
-              fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
-              textTransform: 'uppercase', color: 'var(--c-faint)', marginBottom: 12,
-            }}>
-              Тетяна Гороховська
-            </p>
             <h2 style={{
-              fontSize: 'clamp(26px, 3.2vw, 42px)',
-              fontWeight: 400, lineHeight: 1.16,
-              letterSpacing: '-0.018em', marginBottom: 20,
+              fontSize: 'clamp(1.5rem, 2.5vw, 1.875rem)',
+              fontWeight: 400, lineHeight: 1.25,
+              letterSpacing: '-0.012em', marginBottom: 20,
             }}>
+              Тетяна Гороховська<br />
               Архітектор <em>авторства життя</em>
             </h2>
 
